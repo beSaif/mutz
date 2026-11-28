@@ -2,7 +2,7 @@
   {
     "name": "leads",
     "who": "",
-    "from": 0,
+    "from": 0.0,
     "until": 13.167
   },
   {
@@ -21,103 +21,109 @@
     "name": "search",
     "who": "",
     "from": 35.6,
-    "until": 54.367
+    "until": 48.4
   },
   {
     "name": "matches",
     "who": "",
-    "from": 54.367,
-    "until": 68.833
+    "from": 48.4,
+    "until": 62.867
   },
   {
     "name": "accept",
     "who": "",
-    "from": 68.833,
-    "until": 82.7
+    "from": 62.867,
+    "until": 69.767
   },
   {
     "name": "map",
     "who": "",
-    "from": 82.7,
-    "until": 95.033
+    "from": 69.767,
+    "until": 82.1
   },
   {
     "name": "brief",
     "who": "",
-    "from": 95.033,
-    "until": 101.467
+    "from": 82.1,
+    "until": 88.533
   },
   {
     "name": "check",
     "who": "",
-    "from": 101.467,
-    "until": 140.667
+    "from": 88.533,
+    "until": 99.133
+  },
+  {
+    "name": "write",
+    "who": "",
+    "from": 99.133,
+    "until": 106.833
   },
   {
     "name": "export",
     "who": "",
-    "from": 140.667,
-    "until": 149.033
+    "from": 106.833,
+    "until": 115.2
   },
   {
     "name": "accepted",
     "who": "",
-    "from": 149.033,
-    "until": 156.6
+    "from": 115.2,
+    "until": 122.767
   },
   {
     "name": "emails",
     "who": "",
-    "from": 156.6,
-    "until": 161.567
+    "from": 122.767,
+    "until": 126.767
   },
   {
     "name": "capability",
     "who": "",
-    "from": 161.567,
-    "until": 171.3
+    "from": 126.767,
+    "until": 136.5
   },
   {
     "name": "pipeline",
     "who": "",
-    "from": 171.3,
-    "until": 176.567
+    "from": 136.5,
+    "until": 141.767
   },
   {
     "name": "source",
     "who": "",
-    "from": 176.567,
-    "until": 184.8
+    "from": 141.767,
+    "until": 150.0
   },
   {
     "name": "reveal",
     "who": "",
-    "from": 184.8,
-    "until": 198.833
+    "from": 150.0,
+    "until": 161.0
   },
   {
     "name": "drafting",
     "who": "",
     "speed": 3,
-    "from": 198.833,
-    "until": 202.967
+    "from": 161.0,
+    "until": 165.133
   },
   {
     "name": "drafted",
     "who": "",
-    "from": 202.967,
-    "until": 212.933
+    "from": 165.133,
+    "until": 175.1
   },
   {
     "name": "german",
     "who": "",
-    "from": 212.933,
-    "until": 219.1
+    "from": 175.1,
+    "until": 181.267
   },
   {
     "name": "deutsch",
     "who": "",
-    "from": 219.1,
-    "until": 223.933
+    "from": 181.267,
+    "until": 186.1
   }
 ]

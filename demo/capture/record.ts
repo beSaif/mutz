@@ -250,17 +250,18 @@ async function main() {
   await hold(1800)
   await wrap()
 
-  // 6. accept: one pick per need -------------------------------------------------------------------
+  // 6. accept: one pick per need; two on camera, the rest off camera ------------------------------------
   await shoot(page, 'accept')
   await needTab(page, 'Clinical study')
   await click(page, acceptFor(page, 'Diabetes Center Berne'), { settle: 700 })
   await needTab(page, 'R&D partner')
   await click(page, acceptFor(page, 'AI in Health and Nutrition'), { settle: 700 })
-  await needTab(page, 'Clinical trial support')
-  await click(page, acceptFor(page, 'SPN-005 - Pilot study on painless glucose monitoring'), { settle: 700 })
-  await needTab(page, 'Funding')
-  await click(page, page.getByRole('button', { name: 'Accept' }).first(), { settle: 900 })
   await wrap(0.4)
+  await needTab(page, 'Clinical trial support')
+  await acceptFor(page, 'SPN-005 - Pilot study on painless glucose monitoring').first().click()
+  await needTab(page, 'Funding')
+  await page.getByRole('button', { name: 'Accept' }).first().click()
+  await sleep(900)
 
   // 7. map: one claim back to its quote and page ----------------------------------------------------
   await shoot(page, 'map')
@@ -289,18 +290,30 @@ async function main() {
   await page.waitForSelector('#pwait.hidden', { state: 'attached', timeout: 300_000 })
   await page.waitForLoadState('networkidle')
 
-  // 9. check: every card against its source, on camera ----------------------------------------------
+  // 9. check: every card against its source; the first three and the last on camera, the rest cut ----
+  const yes = page.getByRole('button', { name: 'Yes, looks right' })
+  const checkNext = async (settle: number) => {
+    await click(page, page.locator('[data-next]').first(), { settle })
+    if (await yes.count()) await click(page, yes.first(), { settle: 250 })
+  }
   await shoot(page, 'check')
   await hold(900)
+  for (let i = 0; i < 3 && (await page.locator('[data-next]').count()); i++) await checkNext(i === 0 ? 2200 : 300)
+  await hold(600)
+  await wrap(0.4)
+  // off camera: all but the last card, at a plain pace
   for (let i = 0; i < 30 && (await page.locator('[data-next]').count()); i++) {
-    await click(page, page.locator('[data-next]').first(), { settle: i === 0 ? 2200 : 300 })
-    const yes = page.getByRole('button', { name: 'Yes, looks right' })
-    if (!(await yes.count())) continue
-    await click(page, yes.first(), { settle: 250 })
+    await page.locator('[data-next]').first().click()
+    await sleep(300)
+    if ((await page.getByText('1 card left', { exact: false }).count()) > 0) break
+    if (await yes.count()) await yes.first().click()
+    await sleep(250)
   }
-  // "Once they're all ticked, Apertus writes the pitch": the click comes as that line ends
-  const writeLine = lines.find((l) => l.id === 'l10')!
-  await hold(Math.max(600, ((writeLine.offset ?? 0.3) + voice[writeLine.id].seconds - 0.4 - elapsed()) * 1000))
+
+  // the last card, then "Once they're all ticked, Apertus writes the pitch": the click comes mid-line
+  await shoot(page, 'write')
+  await hold(1500)
+  if (await yes.count()) await click(page, yes.first(), { settle: 900 })
   await click(page, page.locator('[data-write]'))
   await hold(3200)
   const checkCarry = await cutCarry(0.4)
@@ -334,7 +347,7 @@ async function main() {
   await shoot(page, 'emails')
   await hold(1200)
   await point(page, page.locator('textarea').first())
-  await hold(3000)
+  await hold(1800)
   await wrap()
 
   // 12. capability map and pipeline, through the sidebar ---------------------------------------------
@@ -381,7 +394,7 @@ async function main() {
   await moveTo(page, 820, 420)
 
   await shoot(page, 'reveal')
-  await hold(1200)
+  await hold(600)
   await page.evaluate(SHOW_MUTZ)
   await hold(2600) // a beat on the bear
   await click(page, page.locator('#mutzbtn'))
@@ -403,7 +416,7 @@ async function main() {
   const started = page.waitForResponse((r) => r.url().endsWith('/api/mutz/pitch') && r.request().method() === 'POST')
   await click(page, page.locator('#mutzform button[type=submit]'))
   const lid: string = (await (await started).json()).lead
-  await hold(3500)
+  await hold(1500)
   const revealCarry = await cutCarry()
 
   // the run itself, as a time-lapse; the moment it is done is filmed at normal speed
